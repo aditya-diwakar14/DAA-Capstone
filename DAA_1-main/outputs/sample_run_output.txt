@@ -1,0 +1,62 @@
+====================================================================
+MINI-COURIER PLANNER  |  Dataset: small_dataset.json
+Depot: Depot  |  Van Capacity: 15 kg  |  Total Parcels: 8
+====================================================================
+
+--- Phase 2A: Parcels Sorted by DEADLINE (Merge Sort) ---
+ID       Destination    Weight(kg)   Priority   Deadline(hr)
+----------------------------------------------------------
+P4       Sector_D       2            35         1           
+P2       Sector_B       3            50         2           
+P6       Sector_B       4            45         2           
+P8       Sector_D       7            60         3           
+P1       Sector_A       4            40         3           
+P3       Sector_C       6            65         4           
+P5       Sector_E       5            55         5           
+P7       Sector_A       3            30         6           
+
+--- 0/1 Knapsack DP Table (Rows: Parcels 0..n, Cols: Capacity 0..W) ---
+Item\Cap |   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+--------------------------------------------------------------------------
+0 (None) |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+1 (P4)   |   0   0  35  35  35  35  35  35  35  35  35  35  35  35  35  35
+2 (P2)   |   0   0  35  50  50  85  85  85  85  85  85  85  85  85  85  85
+3 (P6)   |   0   0  35  50  50  85  85  95  95 130 130 130 130 130 130 130
+4 (P8)   |   0   0  35  50  50  85  85  95  95 130 130 130 145 145 155 155
+5 (P1)   |   0   0  35  50  50  85  85  95  95 130 130 135 145 170 170 170
+6 (P3)   |   0   0  35  50  50  85  85  95 100 130 130 150 150 170 170 195
+7 (P5)   |   0   0  35  50  50  85  85  95 105 130 140 150 150 170 185 195
+8 (P7)   |   0   0  35  50  50  85  85  95 115 130 140 150 160 170 185 195
+
+--- Phase 2B: Optimal Packing Plan (0/1 Knapsack DP) ---
+ID       Destination    Weight(kg)   Priority   Deadline(hr)
+----------------------------------------------------------
+P4       Sector_D       2            35         1           
+P2       Sector_B       3            50         2           
+P6       Sector_B       4            45         2           
+P3       Sector_C       6            65         4           
+Total Weight Packed : 15 / 15 kg
+Total Priority Value: 195
+Parcels Selected    : 4 out of 8
+
+--- Phase 3A: Shortest Paths from Depot (Dijkstra's Algorithm) ---
+  Depot -> Sector_D   | Distance:   10 km | Path: Depot -> Sector_D
+  Depot -> Sector_B   | Distance:    6 km | Path: Depot -> Sector_B
+  Depot -> Sector_C   | Distance:    8 km | Path: Depot -> Sector_B -> Sector_C
+
+--- Phase 3B: Optimized Delivery Tour (Nearest-Neighbor TSP) ---
+Stop Sequence : Depot -> Sector_B -> Sector_C -> Sector_D -> Depot
+Total Distance: 22 km
+
+Detailed Route Legs:
+  Leg 1: Depot -> Sector_B (6 km) via [Depot -> Sector_B]
+  Leg 2: Sector_B -> Sector_C (2 km) via [Sector_B -> Sector_C]
+  Leg 3: Sector_C -> Sector_D (4 km) via [Sector_C -> Sector_D]
+  Leg 4: Sector_D -> Depot (10 km) via [Sector_D -> Depot]
+
+--- Runtime Breakdown (Current Run) ---
+  Merge Sort          : 0.0317 ms
+  0/1 Knapsack DP     : 0.0671 ms
+  Dijkstra (1 source) : 0.0224 ms
+  Nearest-Neighbor TSP: 0.0866 ms
+====================================================================

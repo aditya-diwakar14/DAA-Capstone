@@ -1,0 +1,96 @@
+{
+  "depot": "Depot",
+  "van_capacity": 15,
+  "parcels": [
+    {
+      "id": "P1",
+      "destination": "Sector_A",
+      "weight": 4,
+      "priority": 40,
+      "deadline": 3
+    },
+    {
+      "id": "P2",
+      "destination": "Sector_B",
+      "weight": 3,
+      "priority": 50,
+      "deadline": 2
+    },
+    {
+      "id": "P3",
+      "destination": "Sector_C",
+      "weight": 6,
+      "priority": 65,
+      "deadline": 4
+    },
+    {
+      "id": "P4",
+      "destination": "Sector_D",
+      "weight": 2,
+      "priority": 35,
+      "deadline": 1
+    },
+    {
+      "id": "P5",
+      "destination": "Sector_E",
+      "weight": 5,
+      "priority": 55,
+      "deadline": 5
+    },
+    {
+      "id": "P6",
+      "destination": "Sector_B",
+      "weight": 4,
+      "priority": 45,
+      "deadline": 2
+    },
+    {
+      "id": "P7",
+      "destination": "Sector_A",
+      "weight": 3,
+      "priority": 30,
+      "deadline": 6
+    },
+    {
+      "id": "P8",
+      "destination": "Sector_D",
+      "weight": 7,
+      "priority": 60,
+      "deadline": 3
+    }
+  ],
+  "graph": {
+    "Depot": {
+      "Sector_A": 4,
+      "Sector_B": 6,
+      "Sector_D": 10
+    },
+    "Sector_A": {
+      "Depot": 4,
+      "Sector_B": 3,
+      "Sector_C": 5
+    },
+    "Sector_B": {
+      "Depot": 6,
+      "Sector_A": 3,
+      "Sector_C": 2,
+      "Sector_E": 7
+    },
+    "Sector_C": {
+      "Sector_A": 5,
+      "Sector_B": 2,
+      "Sector_D": 4,
+      "Sector_E": 3
+    },
+    "Sector_D": {
+      "Depot": 10,
+      "Sector_C": 4,
+      "Sector_E": 5
+    },
+    "Sector_E": {
+      "Sector_B": 7,
+      "Sector_C": 3,
+      "Sector_D": 5
+    }
+  }
+}

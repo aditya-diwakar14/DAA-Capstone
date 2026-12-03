@@ -1,0 +1,5 @@
+label,parcels,nodes,capacity,merge_sort_ms,knapsack_ms,dijkstra_ms,nn_tsp_ms
+Small,20,8,30,0.1016,0.2243,0.0516,0.226
+Medium,80,15,60,0.4352,1.2019,0.0572,0.5058
+Large,200,30,120,1.2384,13.7862,0.1107,1.7377
+X-Large,400,50,200,2.3448,20.3271,0.1737,7.2467
